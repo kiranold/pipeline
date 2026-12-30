@@ -7,6 +7,7 @@
 	<h1>Welcome, {{ username }}!</h1>
 	<p>You are logged in.</p>
 	<a href="{{ url_for('logout') }}">Log Out</a>
+	<a href="{{ url_for('upload_file') }}">Upload File</a>
 {% else %}
 	<h1>Welcome to the site!</h1>
 	<p>You are browsing as a guest</p>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Uploads{% endblock %}
+
+{% block content %}
+    <article>
+        <h1>Uploads</h1>
+
+        {% if error %}
+            <p><mark>{{ error }}</mark></p>
+        {% endif %}
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul>
+                    {% for msg in messages %}
+                        <li><strong>{{ msg }}</strong></li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+            <form action="{{ url_for('upload_file') }}" method="POST" enctype="multipart/form-data">
+                <label for="file">Choose file (CSV, Excel, etc):
+                    <input type="file" id="file" name="upload_file" required>
+                </label>
+                <button type="submit">Upload</button>
+           </form>
+    </article>
+{% endblock %}
